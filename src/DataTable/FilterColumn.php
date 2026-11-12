@@ -8,7 +8,7 @@ use BackedEnum;
 use Illuminate\Contracts\Support\Arrayable;
 
 /**
- * @implements \Illuminate\Contracts\Support\Arrayable<string, string|bool>
+ * @implements \Illuminate\Contracts\Support\Arrayable<string, string|array<int, array{title: string, value: string}>|null>
  */
 class FilterColumn implements Arrayable
 {
