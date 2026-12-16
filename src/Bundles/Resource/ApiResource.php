@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Totem\SamSkeleton\Bundles\Resource;
 
 use Closure;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
@@ -36,7 +37,7 @@ class ApiResource extends JsonResource
         return parent::toArray($request);
     }
 
-    public function withResponse($request, $response): void
+    public function withResponse(Request $request, JsonResponse $response): void
     {
         if (is_bool($this->resource)) {
             $response->setStatusCode(Response::HTTP_NO_CONTENT);
