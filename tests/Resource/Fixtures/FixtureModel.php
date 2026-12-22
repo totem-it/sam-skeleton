@@ -12,13 +12,13 @@ use Illuminate\Database\Eloquent\Model;
  */
 class FixtureModel extends Model
 {
+    protected $guarded = [];
+
     /**
      * @param array<string, mixed> $attributes
      */
     public function __construct(array $attributes = [])
     {
-        static::unguard();
-
         parent::__construct([...$attributes,
             'id' => 5,
             'is_published' => true,

@@ -8,13 +8,13 @@ use Illuminate\Foundation\Auth\User;
 
 class FixtureUser extends User
 {
+    protected $guarded = [];
+
     /**
      * @param array<string, mixed> $attributes
      */
     public function __construct(array $attributes = [])
     {
-        static::unguard();
-
         parent::__construct([...$attributes,
             'password' => 'aaa',
             'firstname' => 'John',
