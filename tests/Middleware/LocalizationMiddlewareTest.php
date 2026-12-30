@@ -73,7 +73,9 @@ describe('locale behavior', function (): void {
     })->with([
         'header is not sent' => [''],
         'header has asterisk' => ['*'],
-        'incompatible locale' => [fake()->sentence(1)],
+        'incompatible locale' => ['not-a-locale'],
+        'two chars with punctuation' => ['A.'],
+        'two digits' => ['12'],
         'monkey string' => [' ; ,;'],
     ]);
 

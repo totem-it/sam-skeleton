@@ -20,7 +20,7 @@ class LocalizationMiddleware
 
         $locale = $this->parseHeader($headerLanguage);
 
-        if (strlen($locale) === 2) {
+        if (preg_match('/^[a-z]{2}$/i', $locale) === 1) {
             app()->setLocale($locale);
         }
 
